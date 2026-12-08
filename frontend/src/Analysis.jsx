@@ -1,190 +1,122 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { api } from './api';
-import Icon from './Icon';
 
-function Prediction({ result }) {
-  const imageDialog = useRef(null);
-  return <article className="result-card">
-    <div className="result-heading">
-      <h3 className="filename">{result.filename}</h3>
-      <span className="tag">{result.mode_label}</span>
+function Examples({examples, labels, onSelect}) {
+  const [category, setCategory] = useState('traffic_light');
+  const [page, setPage] = useState(0);
+  const matches = examples.filter(item => item.class_name === category);
+  const pages = Math.max(1, Math.ceil(matches.length / 6));
+  return <section className="panel examples">
+    <div className="panel-heading"><h2>Images du jeu de test</h2>
+      <label>Classe réelle<select value={category} onChange={e => {setCategory(e.target.value); setPage(0);}}>
+        {Object.keys(labels).filter(key => key !== 'obstacle').map(key => <option key={key} value={key}>{labels[key]}</option>)}
+      </select></label></div>
+    <div className="sample-grid">{matches.slice(page*6, page*6+6).map(item =>
+      <button className="sample" key={item.id} onClick={() => onSelect(item)}>
+        <img src={item.url} alt=""/><span>{item.filename}</span>
+      </button>)}</div>
+    <div className="pagination"><span>Page {page+1} sur {pages}</span>
+      <button disabled={!page} onClick={() => setPage(page-1)}>Précédent</button>
+      <button disabled={page+1 >= pages} onClick={() => setPage(page+1)}>Suivant</button></div>
+  </section>;
+}
+
+function Photo({item, result, problem, retry}) {
+  const [original, setOriginal] = useState(false);
+  const dialog = useRef(null);
+  const annotated = !!result && !original;
+  const src = annotated ? result.annotated_image : item.url;
+  const alt = annotated ? result.summary : item.name;
+  return <figure className="photo">
+    <div className="photo-tools"><strong>{item.name}</strong>
+      {result && <button aria-pressed={original} onClick={() => setOriginal(!original)}>Voir l’original</button>}
     </div>
-    <button className="annotated-link" onClick={() => imageDialog.current.showModal()} aria-label="Agrandir l’image annotée">
-      <img className="annotated-image" src={result.annotated_image} alt={`Image complète analysée : ${result.summary}`} />
-      <span className="zoom-label" aria-hidden="true">Agrandir <span>＋</span></span>
-    </button>
-    <dialog ref={imageDialog} className="image-dialog" aria-label="Image annotée agrandie" onClick={e => { if (e.target === imageDialog.current) imageDialog.current.close(); }}>
-      <div className="dialog-heading"><strong>Image annotée</strong><button onClick={() => imageDialog.current.close()}>Fermer</button></div>
-      <p className="small">Faites défiler l’image pour lire les cadres à leur taille réelle.</p>
-      <div className="dialog-image-scroll"><img src={result.annotated_image} alt="Photo complète avec les objets encadrés et leurs scores" /></div>
+    <button className="canvas" onClick={() => dialog.current.showModal()} aria-label="Agrandir la photo">
+      <img src={src} alt={alt}/></button>
+    <dialog ref={dialog} className="image-dialog" aria-label="Photo agrandie">
+      <div className="dialog-heading"><strong>{item.name}</strong><button onClick={() => dialog.current.close()}>Fermer</button></div>
+      <div className="dialog-image-scroll"><img src={src} alt={alt}/></div>
     </dialog>
-    <div className="visual-summary">
-      <p className="generated-summary">{result.summary}</p>
-      {result.results.length > 1 && <ol className="object-list">{result.results.map((object, i) =>
-        <li key={i}><span>{i + 1}</span>{object.display_label ?? object.class_label ?? 'Pas d’obstacle reconnu'}</li>
-      )}</ol>}
-    </div>
-    <div className="visual-result-footer">
-      <span>{result.note}</span>
-      <a href={result.annotated_image} download={`road-ai-${result.filename}.jpg`}>Télécharger l’image</a>
-    </div>
-  </article>;
+    <figcaption aria-live="polite">{problem
+      ? <div className="error" role="alert">{problem} <button onClick={retry}>Réessayer</button></div>
+      : result ? <><p className="generated-summary">{result.summary}</p><a href={result.annotated_image} download={'road-ai-'+item.name+'.jpg'}>Télécharger l’image annotée</a></>
+      : <p role="status">Analyse de la photo en cours…</p>}</figcaption>
+  </figure>;
 }
 
-function Responses({turn}) {
-  return turn.responses.map((reply,i) => reply.error
-    ? <p role="alert" className="error" key={i}>{reply.error}</p>
-    : <Prediction key={i} result={reply.result}/>);
-}
+export default function Analysis({examples, labels, health, visible}) {
+  const [items, setItems] = useState([]), [index, setIndex] = useState(0);
+  const [mode, setMode] = useState('vision'), [results, setResults] = useState({});
+  const [showExamples, setShowExamples] = useState(false), [dragging, setDragging] = useState(false);
+  const [error, setError] = useState('');
+  const input = useRef(null);
+  const item = items[index], key = index + '-' + mode, response = results[key];
 
-function PreviousTurn({turn}) {
-  const [open, setOpen] = useState(false);
-  return <details className="past-turn" onToggle={event=>setOpen(event.currentTarget.open)}>
-    <summary><Icon name="photo"/><span>{turn.title}</span><small>{turn.mode==='focus'?'Focus':'Vision'}</small></summary>
-    {open && <Responses turn={turn}/>}
-  </details>;
-}
-
-export default function Analysis({ examples, health, labels }) {
-  const [mode, setMode] = useState('vision');
-  const [files, setFiles] = useState([]), [previews, setPreviews] = useState([]);
-  const [turns, setTurns] = useState([]), [error, setError] = useState('');
-  const [busy, setBusy] = useState(false), [dragging, setDragging] = useState(false);
-  const [showExamples, setShowExamples] = useState(false);
-  const [selectedClass, setSelectedClass] = useState('traffic_light'), [page, setPage] = useState(0);
-  const inputRef = useRef(null), dragDepth = useRef(0), answerRef = useRef(null), controller = useRef(null);
-  const submitted = useRef(false);
+  useEffect(() => () => items.forEach(photo => {if (photo.file) URL.revokeObjectURL(photo.url);}), [items]);
   useEffect(() => {
-    const urls = files.map(file => URL.createObjectURL(file));
-    setPreviews(urls);
-    return () => urls.forEach(URL.revokeObjectURL);
-  }, [files]);
-  useEffect(() => () => controller.current?.abort(), []);
-  const active = turns.at(-1);
-  useEffect(() => {
-    if (active?.id) answerRef.current?.scrollIntoView({block:'start', behavior:'instant'});
-  }, [active?.id]);
-
-  function chooseFiles(list) {
-    if (busy) return;
-    const incoming = Array.from(list);
-    if (!incoming.length) return;
-    if (incoming.some(file => !['image/png', 'image/jpeg', 'image/webp'].includes(file.type))) {
-      setError('Choisir uniquement des images PNG, JPEG ou WebP.'); return;
-    }
-    const previous = submitted.current ? [] : files;
-    const chosen = [...previous, ...incoming].filter((file, i, all) =>
-      all.findIndex(other => other.name === file.name && other.size === file.size && other.lastModified === file.lastModified) === i
-    );
-    if (chosen.length > 8) { setError('Choisir au maximum 8 images.'); return; }
-    if (chosen.some(file => file.size > 8 * 1024 * 1024)) { setError('Chaque image doit faire moins de 8 Mo.'); return; }
-    submitted.current = false;
-    setError(''); setFiles(chosen);
-  }
-
-  async function run(example = null) {
-    if (controller.current || (!example && !files.length)) return;
-    const items = example ? [example] : files;
+    if (!item || !health || response) return;
     const request = new AbortController();
-    const id = turns.length ? turns.at(-1).id + 1 : 1;
-    controller.current = request;
-    submitted.current = true;
-    if (example) setFiles([]);
-    setBusy(true); setError(''); setShowExamples(false);
-    const title = items.map(item => item.name || item.filename).join(', ');
-    const turn = { id, title, mode, total: items.length, responses: [] };
-    setTurns(previous => [...previous.slice(-7), turn]);
-    try {
-      for (const item of items) {
-        let response;
-        try {
-          const options = { method:'POST', signal:request.signal };
-          let url = `/api/analyze?mode=${mode}`;
-          if (example) {
-            url = `/api/examples/${example.id}/analyze?mode=${mode}`;
-          } else {
-            options.body = new FormData();
-            options.body.append('files',item);
-          }
-          const data = await api(url,options);
-          response = { result:data.results[0] };
-        } catch (e) {
-          if (request.signal.aborted) break;
-          response = { error:`${item.name || item.filename} — ${e.message}` };
-        }
-        if (request.signal.aborted) break;
-        setTurns(previous => previous.map(t => t.id===id ? {...t,responses:[...t.responses,response]} : t));
-      }
-    } finally {
-      controller.current = null;
-      if (!request.signal.aborted) setBusy(false);
+    const options = {method:'POST', signal:request.signal};
+    let url = '/api/analyze';
+    if (item.file) {
+      options.body = new FormData();
+      options.body.append('files', item.file);
+    } else url = '/api/examples/' + item.id + '/analyze';
+    function save(value) {
+      if (!request.signal.aborted) setResults(prev => ({...prev, [key]:value}));
     }
+    api(url + '?mode=' + mode, options).then(data => save({result:data.results[0]})).catch(e => save({error:e.message}));
+    return () => request.abort();
+  }, [item, health, key, mode, response]);
+
+  function open(photos) {
+    setItems(photos); setIndex(0); setResults({}); setError(''); setShowExamples(false);
   }
+  function choose(list) {
+    const files = Array.from(list);
+    if (!files.length) return;
+    if (files.length > 8) {setError('Choisissez au maximum 8 images.'); return;}
+    if (files.some(f => !['image/png','image/jpeg','image/webp'].includes(f.type))) {setError('Choisissez des images PNG, JPEG ou WebP.'); return;}
+    if (files.some(f => f.size > 8*1024*1024)) {setError('La taille maximale est de 8 Mo par image.'); return;}
+    open(files.map(file => ({name:file.name, file, url:URL.createObjectURL(file)})));
+  }
+  useEffect(() => {
+    if (!visible) {setDragging(false); return;}
+    let depth = 0;
+    const hasFiles = e => Array.from(e.dataTransfer.types).includes('Files');
+    function enter(e) {if (hasFiles(e)) {e.preventDefault(); depth++; setDragging(true);}}
+    function over(e) {if (hasFiles(e)) e.preventDefault();}
+    function leave(e) {if (hasFiles(e) && --depth <= 0) {depth=0; setDragging(false);}}
+    function drop(e) {if (hasFiles(e)) {e.preventDefault(); depth=0; setDragging(false); choose(e.dataTransfer.files);}}
+    const events = {dragenter:enter, dragover:over, dragleave:leave, drop};
+    Object.entries(events).forEach(([event, fn]) => window.addEventListener(event, fn));
+    return () => Object.entries(events).forEach(([event, fn]) => window.removeEventListener(event, fn));
+  }, [visible]);
 
-  const matching = examples.filter(example => example.class_name === selectedClass);
-  const shown = matching.slice(page * 6, page * 6 + 6);
-
-
-  return <div className={`analysis-workspace ${dragging ? 'is-dragging' : ''}`}
-    onDragEnter={e => {
-      if (Array.from(e.dataTransfer.types).includes('Files')) {
-        e.preventDefault(); dragDepth.current++; if (!busy) setDragging(true);
-      }
-    }}
-    onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = busy ? 'none' : 'copy'; }}
-    onDragLeave={e => { e.preventDefault(); dragDepth.current = Math.max(0, dragDepth.current - 1); if (!dragDepth.current) setDragging(false); }}
-    onDrop={e => { e.preventDefault(); dragDepth.current = 0; setDragging(false); chooseFiles(e.dataTransfer.files); }}>
-    {dragging && <div className="drag-overlay"><Icon name="upload" /><h2>Déposez vos images ici</h2><p>Jusqu’à 8 images par analyse.</p></div>}
-
-    <div className="thread">
-      {!active && <section className="welcome">
-        <div className="contours" aria-hidden="true"/>
-        <span className="welcome-mark"><Icon name="scan"/></span>
-        <h1>Quelle scène<br/><em>analysons-nous ?</em></h1>
-        <p>Ajoutez une photo pour repérer les objets routiers.</p>
-      </section>}
-      {turns.slice(0,-1).map(turn => <PreviousTurn key={turn.id} turn={turn}/>)}
-      {active && <section className="turn" ref={answerRef} aria-label="Dernière analyse">
-        <p className="user-message"><Icon name="photo"/><span>{active.title}</span></p>
-        <h2 className="answer-name"><span className="mini-mark"><Icon name="scan"/></span>Road ai <small>{active.mode==='focus'?'Focus':'Vision'}</small></h2>
-        <Responses turn={active}/>
-        {busy && <div className="progress" role="status"><span className="spinner"/>Analyse de l’image {Math.min(active.responses.length+1,active.total)} sur {active.total}…</div>}
-      </section>}
-    </div>
-
-    <div className="composer">
-      <fieldset className="mode-picker" disabled={busy}>
-        <legend>Mode d’analyse</legend>
-        {[
-          ['vision','Vision','Plusieurs objets','layers'],
-          ['focus','Focus','Un objet principal','scan']
-        ].map(([value,name,description,icon]) => <label className="mode-choice" key={value}>
-          <input type="radio" name="mode" checked={mode===value} onChange={()=>setMode(value)} aria-label={name+' · '+(value==='focus'?'un objet':'plusieurs objets')}/>
-          <Icon name={icon}/><span><strong>{name}</strong><small>{description}</small></span>
-        </label>)}
-      </fieldset>
-      <div className="composer-box">
-        <input ref={inputRef} className="file-input" aria-label="Choisir les images à analyser" disabled={busy} type="file" accept="image/png,image/jpeg,image/webp" multiple onChange={e=>{chooseFiles(e.target.files);e.target.value='';}}/>
-        {files.length>0 ? <div className="previews" aria-label="Images sélectionnées">{files.map((file,i)=><figure key={file.name+file.lastModified+file.size}>
-          <img src={previews[i]} alt={file.name}/><figcaption>{file.name}</figcaption>
-          <button className="remove-file" disabled={busy} aria-label={`Retirer ${file.name}`} onClick={()=>{setFiles(files.filter((_,j)=>j!==i));setError('');}}>×</button>
-        </figure>)}</div> : <button className="empty-preview" disabled={busy} onClick={()=>inputRef.current?.click()}>
-          <Icon name="upload"/><span><strong>Déposez vos photos</strong><small>ou cliquez pour les choisir</small></span>
-        </button>}
-        <div className="composer-actions">
-          <button className="attach" disabled={busy} onClick={()=>inputRef.current?.click()}><Icon name="plus"/>Importer</button>
-          <button className="examples-toggle" aria-expanded={showExamples} aria-label="Essayer une image du jeu de test" onClick={()=>setShowExamples(!showExamples)}><Icon name="photo"/>Exemples</button>
-          <button className="send" aria-label="Analyser" disabled={busy||!health||!files.length} onClick={()=>run()}><Icon name="scan"/><span>Analyser</span></button>
-        </div>
-      </div>
-      {error && <div className="error" role="alert">{error}</div>}
-      <p className="file-limits">PNG, JPEG ou WebP · 8 images maximum · 8 Mo par image</p>
-    </div>
-    {showExamples && <section className="panel examples">
-      <div className="panel-heading"><div><h2>Images du jeu de test</h2><p className="muted">Choisissez un exemple pour lancer l’analyse.</p></div><label>Classe réelle<select value={selectedClass} disabled={busy} onChange={e => { setSelectedClass(e.target.value); setPage(0); }}>{Object.keys(labels).filter(c => c !== 'obstacle').map(c => <option value={c} key={c}>{labels[c]}</option>)}</select></label></div>
-      <div className="sample-grid">{shown.map(example => <button className="sample" disabled={busy || !health} key={example.id} onClick={() => run(example)}><img src={example.url} alt={`Exemple réel : ${example.label}`}/><span>{example.label}</span><small>Analyser cet exemple</small></button>)}</div>
-      <div className="pagination"><span>{matching.length} images · page {page + 1} / {Math.max(1, Math.ceil(matching.length / 6))}</span><button disabled={busy || page === 0} onClick={() => setPage(page - 1)}>Précédent</button><button disabled={busy || (page + 1) * 6 >= matching.length} onClick={() => setPage(page + 1)}>Suivant</button></div>
-    </section>}
-
+  const actions = <div className="studio-actions">
+    <button className="primary" onClick={() => input.current.click()}>{item?'Ouvrir d’autres photos':'Choisir une photo'}</button>
+    <button disabled={!health} aria-expanded={showExamples} onClick={() => setShowExamples(!showExamples)}>Exemples du jeu de test</button>
   </div>;
+  return <section className="studio">
+    <input className="file-input" ref={input} type="file" multiple accept="image/jpeg,image/png,image/webp" aria-label="Choisir les photos" onChange={e => {choose(e.target.files); e.target.value='';}}/>
+    {dragging && <div className="drag-overlay"><h2>Déposez vos photos ici</h2></div>}
+    {!item ? <div className="studio-intro"><div>
+      <h1>Analyser une<br/>photo de route.</h1>
+      <p>Déposez une photo pour y repérer les obstacles.</p>{actions}
+      <small>JPEG, PNG ou WebP · Jusqu’à 8 photos de 8 Mo chacune</small>
+    </div></div>
+    : <div className="editor-heading"><h1>Studio photo</h1>{actions}</div>}
+    {error && <p className="error" role="alert">{error}</p>}
+    {showExamples && <Examples examples={examples} labels={labels} onSelect={example => open([{...example, name:example.filename}])}/>}
+    {item && <>
+      <div className="editor-bar"><div role="group" aria-label="Mode d’analyse" className="studio-modes">
+        {[['focus','Objet principal'],['vision','Tous les objets']].map(([value,title]) =>
+          <button key={value} aria-pressed={mode===value} onClick={() => setMode(value)}>{title}</button>)}
+      </div><button onClick={() => open([])}>Fermer les photos</button></div>
+      {items.length > 1 && <div className="filmstrip" role="group" aria-label="Photos ouvertes">{items.map((photo,i) =>
+        <button key={photo.url} aria-pressed={i===index} onClick={() => setIndex(i)}><img src={photo.url} alt=""/>{photo.name}</button>)}</div>}
+      <Photo key={item.url+mode} item={item} result={response?.result} problem={response?.error}
+        retry={() => setResults(prev => ({...prev,[key]:null}))}/>
+    </>}
+  </section>;
 }

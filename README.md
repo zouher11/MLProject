@@ -98,14 +98,10 @@ Les tests de régression vérifient les quatre voitures au premier plan de `scen
 
 ## Utiliser le tableau de bord
 
-La navigation donne accès à l’assistant, aux modèles et aux données. Le fil conserve les huit derniers envois en mémoire dans l’onglet. On peut consulter les modèles ou les données pendant une analyse, puis revenir à ses résultats.
-
-1. Choisir **Focus** ou **Vision**.
-2. Importer ou glisser-déposer jusqu’à 8 images, puis lancer l’analyse. Au démarrage, la zone d’import est vide : aucune photo n’est présélectionnée.
-3. Lire le résultat sur la photo entière, l’agrandir au clic ou télécharger sa version annotée.
-4. Changer de mode conserve les images sélectionnées. **Nouvelle analyse** réinitialise la sélection et les résultats.
-
-Le bouton **Exemples** ouvre les images du jeu de test. Lors d’un envoi multiple, chaque image reçoit son résultat ou son message d’erreur. L’interface affiche le résumé obstacle oui/non et les objets reconnus ; les tableaux scientifiques restent dans la page de comparaison.
+1. Dans **Studio**, ouvrir une photo, la déposer sur la page ou sélectionner un exemple du jeu de test. L’analyse démarre à l’ouverture.
+2. Basculer entre **Objet principal** (Focus) et **Tous les objets** (Vision) pour comparer les détections sur la même photo.
+3. Lire le résumé sous l’image, cliquer sur la photo pour l’agrandir, afficher l’original ou télécharger l’annotation.
+4. Avec plusieurs photos (jusqu’à huit), sélectionner une miniature pour l’analyser. Les résultats de chaque mode restent disponibles tant que la sélection est ouverte, y compris après une visite des onglets Modèles et Données.
 
 ## Pourquoi apprendre « pas d’obstacle » ?
 

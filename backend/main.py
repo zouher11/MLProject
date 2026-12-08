@@ -85,6 +85,14 @@ def metrics():
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+@app.get("/api/expanded-metrics")
+def expanded_metrics():
+    path = MODELS / "expanded_benchmark" / "summary.json"
+    if not path.exists():
+        raise HTTPException(404, "Expanded benchmark results are not available")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 @app.post("/api/analyze")
 def analyze(files: list[UploadFile] = File(...), mode: Literal["focus", "vision"] = "focus"):
     if not 1 <= len(files) <= 8:

@@ -4,7 +4,6 @@ import './style.css';
 import './workspace.css';
 import { api } from './api';
 import Analysis from './Analysis';
-import Icon from './Icon';
 
 const LABELS = {bus:'Bus', car:'Voiture', cyclist:'Vélo / cycliste', motorcycle:'Moto', pedestrian:'Piéton', traffic_light:'Feu de circulation', traffic_sign:'Panneau routier', no_obstacle:'Pas d’obstacle', obstacle:'Obstacle'};
 const percent = n => `${(n * 100).toFixed(1)} %`;
@@ -27,6 +26,18 @@ function Comparison({metrics}) {
   </>;
 }
 
+function ExpandedComparison({data}) {
+  const [task, setTask] = useState('binary');
+  if (!data) return null;
+  const result = data.tasks[task];
+  return <section className="expanded-benchmark">
+    <div className="section-top"><p className="eyebrow">Expanded benchmark</p><h2>Compare eight model families</h2><p className="muted">96 configurations across two tasks. Rankings use validation results.</p></div>
+    <div className="mode-switch"><button className={task==='binary'?'active':''} onClick={()=>setTask('binary')}>Obstacle yes / no</button><button className={task==='obstacle_type'?'active':''} onClick={()=>setTask('obstacle_type')}>Seven types</button></div>
+    <div className="info">Selected model: <strong>{result.winner.model}</strong>. Final test: macro F1 {percent(result.winner_test.f1_macro)}, accuracy {percent(result.winner_test.accuracy)}. Other families stay on validation so the test set remains independent.</div>
+    <div className="panel table-scroll"><table><caption>Best configuration per family</caption><thead><tr><th>Model</th><th>Validation macro F1</th><th>Validation accuracy</th><th>Training time</th></tr></thead><tbody>{result.family_winners.map(row=><tr key={row.model} className={row.model===result.winner.model?'selected-row':''}><th>{row.model}{row.model===result.winner.model&&<span className="tag">Selected</span>}</th><td>{percent(row.validation_f1_macro)}</td><td>{percent(row.validation_accuracy)}</td><td>{row.fit_seconds.toFixed(2)} s</td></tr>)}</tbody></table><p className="small">Each family is tuned on validation by macro F1, then accuracy. Only the winner is retrained and evaluated on the test set.</p></div>
+  </section>;
+}
+
 function Dataset({metrics}) {
   if(!metrics)return <p>Chargement des données…</p>;
   const d=metrics.dataset,classes=Object.keys(d.counts.train);
@@ -38,35 +49,27 @@ function Dataset({metrics}) {
 }
 
 function App(){
-  const [analysisKey,setAnalysisKey]=useState(0);
-  const [tab,setTab]=useState('test'),[health,setHealth]=useState(null),[metrics,setMetrics]=useState(null),[examples,setExamples]=useState([]),[error,setError]=useState('');
-  async function load(){setError('');try{const [h,m,e]=await Promise.all([api('/api/health'),api('/api/metrics'),api('/api/examples')]);setHealth(h);setMetrics(m);setExamples(e);}catch(e){setError(e.message);}}
+  const [tab,setTab]=useState('test'),[health,setHealth]=useState(null),[metrics,setMetrics]=useState(null),[expanded,setExpanded]=useState(null),[examples,setExamples]=useState([]),[error,setError]=useState('');
+  async function load(){setError('');try{const [h,m,x,e]=await Promise.all([api('/api/health'),api('/api/metrics'),api('/api/expanded-metrics'),api('/api/examples')]);setHealth(h);setMetrics(m);setExpanded(x);setExamples(e);}catch(e){setError(e.message);}}
   useEffect(()=>{load();},[]);
   const navigation = [
-    ['test','Tester une image','Assistant','assistant'],
-    ['metrics','Comparer les modèles','Modèles','chart'],
-    ['data','Données & méthode','Données','data']
+    ['test','Test an image','Test'],
+    ['metrics','Compare models','Models'],
+    ['data','Dataset and method','Data']
   ];
   return <div className="app-shell">
     <a className="skip-link" href="#main">Aller au contenu</a>
-    <aside className="rail">
-      <a className="brand" href="#" onClick={e=>{e.preventDefault();setTab('test');}} aria-label="Road ai, accueil">
-        <span className="brand-mark"><Icon name="road"/></span>Road ai
-      </a>
-      <button className="new-analysis" onClick={()=>{setAnalysisKey(k=>k+1);setTab('test');}}><Icon name="plus"/> Nouvelle analyse</button>
-      <nav aria-label="Navigation principale">{navigation.map(([id,label,short,icon])=>
+    <header className="studio-header">
+      <nav aria-label="Navigation principale">{navigation.map(([id,label,short])=>
         <button key={id} aria-label={label} aria-current={tab===id?'page':undefined} onClick={()=>setTab(id)}>
-          <Icon name={icon}/><span>{short}</span>
+          <span>{short}</span>
         </button>)}</nav>
-      <div className="rail-foot"><Icon name="lock"/> Traitement local</div>
-    </aside>
+      <span className="status"><i className={health?'ready':''}/>{health?'Modèles chargés':error?'Connexion indisponible':'Connexion en cours…'}</span>
+    </header>
     <main id="main" className="app-main">
-      <header className="workspace-bar"><span className="workspace-title">{tab==='test'?'Assistant visuel':tab==='metrics'?'Comparaison des modèles':'Données et méthode'}</span>
-        <span className="status"><i className={health?'ready':''}/>{health?'Modèles chargés':error?'Connexion indisponible':'Connexion en cours…'}</span>
-      </header>
       {error&&<div className="error" role="alert">{error} <button onClick={load}>Réessayer</button></div>}
-      <div hidden={tab!=='test'} className="analysis-page"><Analysis key={analysisKey} examples={examples} health={health} labels={LABELS}/></div>
-      {tab!=='test'&&<section className="dashboard-main" key={tab}>{tab==='metrics'?<Comparison metrics={metrics}/>:<Dataset metrics={metrics}/>}</section>}
+      <div hidden={tab!=='test'} className="analysis-page"><Analysis visible={tab==='test'} examples={examples} health={health} labels={LABELS}/></div>
+      {tab!=='test'&&<section className="dashboard-main" key={tab}>{tab==='metrics'?<><Comparison metrics={metrics}/><ExpandedComparison data={expanded}/></>:<Dataset metrics={metrics}/>}</section>}
     </main>
   </div>;
 }

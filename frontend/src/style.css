@@ -58,7 +58,7 @@ p { margin-bottom: 1rem; }
 .panel-heading h2 { font-size: 1.8rem; }
 .panel-heading p { margin: 0; }
 .panel-heading label { font-size: .9rem; min-width: 200px; color: var(--muted); }
-select { display: block; width: 100%; margin-top: .4rem; border: 1px solid #c5c5cb; border-radius: 10px; padding: .65rem 2.2rem .65rem .8rem; font-size: 1rem; color: #1d1d1f; appearance: none; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23666' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right .7rem center/16px; }
+select { display: block; width: 100%; margin-top: .4rem; border: 1px solid #c5c5cb; border-radius: 10px; padding: .65rem 2.2rem .65rem .8rem; font-size: 1rem; color: #1d1d1f; appearance:auto; background:white; }
 .sample-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .8rem; }
 .sample { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: .5rem .5rem .9rem; min-width: 0; }
 .sample img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #f5f5f7; border-radius: 8px; }
