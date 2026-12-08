@@ -1,0 +1,2 @@
+# Alias conservé : la localisation fait maintenant partie des deux modes.
+-r requirements.txt

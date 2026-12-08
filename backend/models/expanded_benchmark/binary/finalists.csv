@@ -1,0 +1,9 @@
+task,model,selection,balancing,validation_accuracy,validation_f1_macro,fit_seconds,fit_samples,convergence_warning,test_accuracy,test_f1_macro,test_confusion_matrix,final_fit_seconds,final_fit_samples,final_convergence_warning
+binary,SVM,Toutes,Sans_correction,0.9934138309549945,0.9528370262994408,17.6,4258,False,0.9961330239752514,0.9768651882812249,"[[54, 5], [0, 1234]]",23.013,5169,False
+binary,RandomForest,ANOVA_50pct,Correction_train,0.9945115257958288,0.9601155816295259,5.338,4258,False,0.9938128383604021,0.9620208547510647,"[[51, 8], [0, 1234]]",6.91,5169,False
+binary,kNN,Importance_RF_50pct,Sans_correction,0.986827661909989,0.9132380952380952,4.858,4258,False,0.988399071925754,0.9339346602037653,"[[52, 7], [8, 1226]]",5.309,5169,False
+binary,LogisticRegression,ANOVA_50pct,Correction_train,0.991218441273326,0.9436576164264951,0.496,4258,False,0.9930394431554525,0.9590484401668045,"[[53, 6], [3, 1231]]",0.777,5169,False
+binary,ExtraTrees,Toutes,Correction_train,0.9879253567508233,0.9036599786573349,3.537,4258,False,0.9837587006960556,0.8875340156482336,"[[38, 21], [0, 1234]]",4.488,5169,False
+binary,DecisionTree,ANOVA_50pct,Correction_train,0.9879253567508233,0.9147765446272909,1.731,4258,False,0.9822119102861562,0.9002933632843277,"[[49, 10], [13, 1221]]",2.579,5169,False
+binary,GaussianNB,Importance_RF_50pct,Correction_train,0.9286498353457738,0.7288653232416196,11.234,8118,False,0.9234338747099768,0.7488901748845056,"[[58, 1], [98, 1136]]",15.629,9870,False
+binary,MLP,Importance_RF_50pct,Correction_train,0.9967069154774972,0.9780165860956717,16.007,8118,False,0.9984532095901005,0.9912611516626115,"[[59, 0], [2, 1232]]",19.707,9870,False
