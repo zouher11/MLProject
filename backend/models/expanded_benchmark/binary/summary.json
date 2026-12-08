@@ -1,0 +1,151 @@
+{
+  "task": "binary",
+  "configuration_count": 48,
+  "labels": [
+    "no_obstacle",
+    "obstacle"
+  ],
+  "selection_criterion": "validation_f1_macro puis validation_accuracy",
+  "winner": {
+    "task": "binary",
+    "model": "MLP",
+    "selection": "Importance_RF_50pct",
+    "balancing": "Correction_train",
+    "validation_accuracy": 0.9967069154774972,
+    "validation_f1_macro": 0.9780165860956717,
+    "fit_seconds": 16.007,
+    "fit_samples": 8118,
+    "convergence_warning": false
+  },
+  "winner_test": {
+    "accuracy": 0.9984532095901005,
+    "f1_macro": 0.9912611516626115,
+    "confusion_matrix": [
+      [
+        59,
+        0
+      ],
+      [
+        2,
+        1232
+      ]
+    ],
+    "report": {
+      "no_obstacle": {
+        "precision": 0.9672131147540983,
+        "recall": 1.0,
+        "f1-score": 0.9833333333333333,
+        "support": 59.0
+      },
+      "obstacle": {
+        "precision": 1.0,
+        "recall": 0.9983792544570502,
+        "f1-score": 0.9991889699918897,
+        "support": 1234.0
+      },
+      "accuracy": 0.9984532095901005,
+      "macro avg": {
+        "precision": 0.9836065573770492,
+        "recall": 0.9991896272285251,
+        "f1-score": 0.9912611516626115,
+        "support": 1293.0
+      },
+      "weighted avg": {
+        "precision": 0.9985039240297693,
+        "recall": 0.9984532095901005,
+        "f1-score": 0.9984654722634636,
+        "support": 1293.0
+      }
+    }
+  },
+  "family_winners": [
+    {
+      "task": "binary",
+      "model": "SVM",
+      "selection": "Toutes",
+      "balancing": "Sans_correction",
+      "validation_accuracy": 0.9934138309549945,
+      "validation_f1_macro": 0.9528370262994408,
+      "fit_seconds": 17.6,
+      "fit_samples": 4258,
+      "convergence_warning": false
+    },
+    {
+      "task": "binary",
+      "model": "RandomForest",
+      "selection": "ANOVA_50pct",
+      "balancing": "Correction_train",
+      "validation_accuracy": 0.9945115257958288,
+      "validation_f1_macro": 0.9601155816295259,
+      "fit_seconds": 5.338,
+      "fit_samples": 4258,
+      "convergence_warning": false
+    },
+    {
+      "task": "binary",
+      "model": "kNN",
+      "selection": "Importance_RF_50pct",
+      "balancing": "Sans_correction",
+      "validation_accuracy": 0.986827661909989,
+      "validation_f1_macro": 0.9132380952380952,
+      "fit_seconds": 4.858,
+      "fit_samples": 4258,
+      "convergence_warning": false
+    },
+    {
+      "task": "binary",
+      "model": "LogisticRegression",
+      "selection": "ANOVA_50pct",
+      "balancing": "Correction_train",
+      "validation_accuracy": 0.991218441273326,
+      "validation_f1_macro": 0.9436576164264951,
+      "fit_seconds": 0.496,
+      "fit_samples": 4258,
+      "convergence_warning": false
+    },
+    {
+      "task": "binary",
+      "model": "ExtraTrees",
+      "selection": "Toutes",
+      "balancing": "Correction_train",
+      "validation_accuracy": 0.9879253567508233,
+      "validation_f1_macro": 0.9036599786573349,
+      "fit_seconds": 3.537,
+      "fit_samples": 4258,
+      "convergence_warning": false
+    },
+    {
+      "task": "binary",
+      "model": "DecisionTree",
+      "selection": "ANOVA_50pct",
+      "balancing": "Correction_train",
+      "validation_accuracy": 0.9879253567508233,
+      "validation_f1_macro": 0.9147765446272909,
+      "fit_seconds": 1.731,
+      "fit_samples": 4258,
+      "convergence_warning": false
+    },
+    {
+      "task": "binary",
+      "model": "GaussianNB",
+      "selection": "Importance_RF_50pct",
+      "balancing": "Correction_train",
+      "validation_accuracy": 0.9286498353457738,
+      "validation_f1_macro": 0.7288653232416196,
+      "fit_seconds": 11.234,
+      "fit_samples": 8118,
+      "convergence_warning": false
+    },
+    {
+      "task": "binary",
+      "model": "MLP",
+      "selection": "Importance_RF_50pct",
+      "balancing": "Correction_train",
+      "validation_accuracy": 0.9967069154774972,
+      "validation_f1_macro": 0.9780165860956717,
+      "fit_seconds": 16.007,
+      "fit_samples": 8118,
+      "convergence_warning": false
+    }
+  ]
+}

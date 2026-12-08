@@ -1,0 +1,92 @@
+:root {
+  color-scheme:light;
+  --paper:#f8f8f3; --ink:#19211e; --muted:#505c54; --line:#cbd1c9; --blue:#226146;
+  --gutter:clamp(1rem,4.7vw,5rem);
+  background:var(--paper); color:var(--ink);
+}
+.skip-link {position:absolute; top:-5rem; left:1rem; background:white; padding:.8rem; z-index:4}
+.skip-link:focus {top:.4rem}
+.studio-header,.studio-actions,.studio-header nav,.editor-bar,.editor-heading,.photo-tools,.studio-modes,.status {display:flex; align-items:center}
+.studio-header {min-height:78px; padding:.5rem var(--gutter); gap:clamp(1rem,4vw,5rem); border-bottom:1px solid var(--line)}
+.studio-header nav {gap:.3rem}
+.studio-header nav button {display:flex; align-items:center; gap:.4rem; border:0; background:transparent; min-height:44px; border-radius:8px}
+.studio-header nav button[aria-current] {background:#e3e9e1; font-weight:650}
+.status {margin-left:auto; gap:.55rem; color:var(--muted); font-size:.95rem}
+.status i {width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.status .ready {background:var(--blue)}
+.app-main {padding:0 var(--gutter) 2rem}
+.studio {min-height:calc(100dvh - 112px)}
+.studio-intro {display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); align-items:center; gap:5vw; padding:clamp(4rem,13vh,10rem) 0}
+.studio-intro h1 {font-size:clamp(3.3rem,6.7vw,7.3rem); line-height:.98; letter-spacing:-.066em; margin:0 0 1.75rem}
+.studio-intro p {font-size:clamp(1.1rem,1.6vw,1.5rem); color:var(--muted); line-height:1.5; margin:0 0 2rem}
+.studio-actions {gap:.7rem; flex-wrap:wrap}
+.studio-actions button,.editor-bar button,.photo-tools button,.filmstrip button {min-height:44px; border-radius:8px}
+.studio-actions .primary {display:inline-flex; align-items:center; gap:.7rem; background:var(--ink); color:white; border-color:var(--ink); font-weight:650}
+.studio-actions .primary:hover:not(:disabled) {background:#34443b}
+.studio-intro small {display:block; margin-top:1rem}
+.editor-heading,.editor-bar,.photo-tools {justify-content:space-between; gap:1rem; flex-wrap:wrap}
+.editor-heading {padding:2rem 0 1.4rem}
+.editor-heading h1 {font-size:clamp(2rem,3.6vw,3.6rem); margin:0}
+.editor-bar {border-block:1px solid var(--line); padding:.7rem 0}
+.studio-modes {flex-wrap:wrap; padding:3px; gap:2px; border-radius:10px; background:#e4e8e1}
+.studio-modes button {border:0; background:transparent}
+.studio-modes button[aria-pressed=true] {background:var(--ink); color:white}
+.photo {margin:0}
+.photo-tools {padding:.8rem 0}
+.photo-tools strong,.dialog-heading strong,.sample span {overflow-wrap:anywhere}
+.canvas {display:grid; place-items:center; background:#e7eae3; width:100%; padding:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; cursor:zoom-in}
+.canvas:hover:not(:disabled) {background:#e7eae3}
+.canvas img {display:block; width:100%; height:clamp(16rem,62vh,50rem); object-fit:contain}
+.photo figcaption {display:flex; gap:1rem; align-items:baseline; justify-content:space-between; flex-wrap:wrap; padding:1rem 0}
+.photo figcaption a {display:inline-flex; align-items:center; min-height:44px}
+.filmstrip {display:flex; gap:.5rem; overflow-x:auto; padding:.8rem 4px}
+.filmstrip button {display:flex; align-items:center; gap:.5rem; max-width:15rem; flex:none; overflow-wrap:anywhere; text-align:left}
+.filmstrip img {width:2.5rem; height:2rem; object-fit:contain}
+.filmstrip [aria-pressed=true] {outline:2px solid var(--blue); outline-offset:-2px}
+.examples {margin-top:1rem; border:1px solid var(--line)}
+.studio-intro:has(+ .examples) {padding-block:3rem}
+.drag-overlay {color:var(--ink); border-color:var(--blue); background:#f3f7f2f5}
+@media(max-width:760px){
+  .studio-header {flex-wrap:wrap; gap:.3rem 1rem; padding-block:.65rem}
+  .studio-header nav {order:3; width:100%; justify-content:space-between}
+  .studio-header nav button {padding:.5rem .65rem}
+  .studio-intro {grid-template-columns:1fr; padding:clamp(3rem,10vh,6rem) 0 2rem}
+  .photo-tools strong {flex:1}
+  .studio-modes button {padding-inline:.65rem}
+  .status {font-size:.9rem}
+}
+
+
+/* Simple product test bench */
+:root { --paper:#f6f6f2; --ink:#202520; --muted:#505b52; --line:#d5d9d2; --blue:#245d42; --gutter:clamp(1rem,5vw,5.5rem); }
+body { background:var(--paper); }
+.studio-header { min-height:72px; gap:1.5rem; }
+.studio-header nav { gap:.5rem; }
+.studio-header nav button { min-height:46px; padding:.7rem 1.05rem; font-size:1.05rem; }
+.studio-header nav button[aria-current] { background:#e2e8e1; }
+.status { font-size:1rem; }
+.status i { display:none; }
+.studio-intro { grid-template-columns:minmax(0,1fr); min-height:calc(72vh - 70px); padding:clamp(3rem,10vh,7rem) 0; }
+.studio-intro h1 { max-width:900px; font-size:clamp(3.4rem,8vw,7rem); line-height:1.02; letter-spacing:-.055em; }
+.studio-intro p { max-width:680px; font-size:1.25rem; }
+.studio-intro small,.small,small { font-size:1rem; }
+.studio-actions button,.editor-bar button,.photo-tools button,.filmstrip button { min-height:48px; border-radius:6px; }
+.studio-actions .primary { background:var(--blue); border-color:var(--blue); }
+.studio-actions .primary:hover:not(:disabled) { background:#1b4c35; }
+.drag-overlay { border-radius:8px; }
+.drag-overlay h2 { margin:0; font-size:clamp(2rem,5vw,3.5rem); }
+.dashboard-main { max-width:1400px; margin:0 auto; padding-top:3rem; }
+.panel,.result-card { border:1px solid var(--line); border-radius:8px; box-shadow:none; }
+.info { border-radius:6px; }
+.selected-row { background:#eef3ed; }
+.tag { border-radius:4px; }
+.expanded-benchmark { margin-top:5rem; padding-top:3rem; border-top:1px solid var(--line); }
+.expanded-benchmark .section-top { margin-bottom:1.5rem; }
+.expanded-benchmark .section-top h2 { margin:.2rem 0 .7rem; }
+.photo figcaption { font-size:1.05rem; }
+.photo figcaption p { margin:0; }
+.loading-result { border-radius:8px; }
+.spinner { display:none; }
+@media(max-width:760px) { .studio-intro { min-height:unset; padding:4rem 0; } .status { margin-left:auto; } }
+
+:where(.tag,thead th,.pagination span,.panel-heading label) { font-size:1rem; }

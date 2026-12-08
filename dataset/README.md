@@ -1,11 +1,42 @@
 # Jeu d’images routières
 
+## Extension actuelle pour la classification binaire
+
+Le jeu contient maintenant **6 462 images**. Aux cinq classes initiales s'ajoutent
+`traffic_light` (115 train / 29 test), `traffic_sign` (820 / 205) et
+`no_obstacle` (234 / 59). La dernière classe contient de vrais fonds sans objet
+cible visible pour apprendre « obstacle oui / non ». Les cinq classes initiales
+conservent leurs 800 train / 200 test. La validation est extraite du train en
+mémoire, par groupes indivisibles.
+
+Source ajoutée : [Road Sign Detection, Kaggle v1](https://www.kaggle.com/datasets/andrewmvd/road-sign-detection/versions/1),
+annoncée CC0. `backend/prepare_dataset.py` reproduit l'import, les recadrages,
+la sélection visuelle des fonds et le regroupement des images proches.
+Chaque nouvelle image a sa ligne dans `sources.csv`.
+
+Voir `notebooks/PACTE_ML_Road_Objects.ipynb` pour l'entraînement des trois modèles,
+la comparaison et les résultats. Les chiffres et constats ci-dessous décrivent
+le **jeu initial**, avant cette extension ; les métriques actuelles sont dans
+`backend/models/evaluation_metrics.json`.
+
+## Historique du jeu initial
+
 5 000 images RGB PNG de 128 × 128 pixels : **800 train et 200 test par classe**.
 Classes : `bus`, `car`, `cyclist`, `motorcycle`, `pedestrian`.
 
 Le notebook `../notebooks/Nettoyage_des_donnees.ipynb` contient le code, les explications
 et les résultats du contrôle de qualité. Il fonctionne sans script Python
 externe et sans dossier de rapports. Les images originales restent inchangées.
+
+## Images avant et après le nettoyage
+
+Le notebook présente un tableau avant/après et le journal des exclusions.
+« Avant » correspond au jeu déjà préparé à l'entrée du notebook, car les
+données brutes historiques ne sont plus disponibles. Sur le jeu enrichi,
+le filtrage conserve les 6 462 images ; la normalisation de 0–255 vers 0–1
+ne change pas leur aspect visuel. Les figures actuelles sont la
+[distribution](../backend/models/distribution.png) et les
+[exemples réels](../backend/models/samples.png), régénérées par l'entraînement.
 
 ## Préparation et contrôle
 

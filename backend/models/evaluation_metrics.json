@@ -1,0 +1,1579 @@
+{
+  "dataset": {
+    "excluded": [],
+    "near_pairs_grouped": [
+      [
+        "test/pedestrian/kg_train_243451.png",
+        "test/pedestrian/kg_val_51808.png"
+      ],
+      [
+        "test/traffic_sign/krs_road162_0.png",
+        "test/traffic_sign/krs_road169_0.png"
+      ],
+      [
+        "test/traffic_sign/krs_road308_0.png",
+        "test/traffic_sign/krs_road326_0.png"
+      ],
+      [
+        "test/traffic_sign/krs_road731_0.png",
+        "test/traffic_sign/krs_road732_0.png"
+      ],
+      [
+        "train/cyclist/kg_train_298230.png",
+        "train/cyclist/kg_train_298885.png"
+      ],
+      [
+        "train/pedestrian/kg_train_280574.png",
+        "train/pedestrian/kg_val_59832.png"
+      ],
+      [
+        "train/traffic_light/krs_road24_0.png",
+        "train/traffic_light/krs_road46_0.png"
+      ],
+      [
+        "train/traffic_light/krs_road42_1.png",
+        "train/traffic_light/krs_road48_1.png"
+      ],
+      [
+        "train/traffic_light/krs_road307_1.png",
+        "train/traffic_light/krs_road823_3.png"
+      ],
+      [
+        "train/traffic_light/krs_road822_1.png",
+        "train/traffic_light/krs_road823_3.png"
+      ],
+      [
+        "train/traffic_sign/krs_road196_0.png",
+        "train/traffic_sign/krs_road201_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road208_0.png",
+        "train/traffic_sign/krs_road209_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road226_0.png",
+        "train/traffic_sign/krs_road241_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road241_0.png",
+        "train/traffic_sign/krs_road242_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road265_0.png",
+        "train/traffic_sign/krs_road296_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road309_1.png",
+        "train/traffic_sign/krs_road318_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road317_0.png",
+        "train/traffic_sign/krs_road323_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road331_1.png",
+        "train/traffic_sign/krs_road361_1.png"
+      ],
+      [
+        "train/traffic_sign/krs_road392_0.png",
+        "train/traffic_sign/krs_road398_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road399_0.png",
+        "train/traffic_sign/krs_road413_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road412_0.png",
+        "train/traffic_sign/krs_road413_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road461_0.png",
+        "train/traffic_sign/krs_road463_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road478_0.png",
+        "train/traffic_sign/krs_road479_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road499_0.png",
+        "train/traffic_sign/krs_road500_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road499_0.png",
+        "train/traffic_sign/krs_road501_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road500_0.png",
+        "train/traffic_sign/krs_road501_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road515_0.png",
+        "train/traffic_sign/krs_road518_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road388_0.png",
+        "train/traffic_sign/krs_road588_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road588_0.png",
+        "train/traffic_sign/krs_road589_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road311_1.png",
+        "train/traffic_sign/krs_road609_1.png"
+      ],
+      [
+        "train/traffic_sign/krs_road654_1.png",
+        "train/traffic_sign/krs_road655_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road315_1.png",
+        "train/traffic_sign/krs_road655_1.png"
+      ],
+      [
+        "train/traffic_sign/krs_road662_0.png",
+        "train/traffic_sign/krs_road663_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road804_0.png",
+        "train/traffic_sign/krs_road805_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road804_0.png",
+        "train/traffic_sign/krs_road806_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road824_1.png",
+        "train/traffic_sign/krs_road825_4.png"
+      ],
+      [
+        "train/traffic_sign/krs_road588_0.png",
+        "train/traffic_sign/krs_road845_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road490_0.png",
+        "train/traffic_sign/krs_road853_0.png"
+      ],
+      [
+        "train/traffic_sign/krs_road588_0.png",
+        "train/traffic_sign/krs_road853_0.png"
+      ]
+    ],
+    "exact_duplicates": 0,
+    "source_group_overlap": 0,
+    "counts": {
+      "train": {
+        "bus": 680,
+        "car": 680,
+        "cyclist": 680,
+        "motorcycle": 680,
+        "no_obstacle": 199,
+        "pedestrian": 544,
+        "traffic_light": 98,
+        "traffic_sign": 697
+      },
+      "validation": {
+        "bus": 120,
+        "car": 120,
+        "cyclist": 120,
+        "motorcycle": 120,
+        "no_obstacle": 35,
+        "pedestrian": 256,
+        "traffic_light": 17,
+        "traffic_sign": 123
+      },
+      "test": {
+        "bus": 200,
+        "car": 200,
+        "cyclist": 200,
+        "motorcycle": 200,
+        "no_obstacle": 59,
+        "pedestrian": 200,
+        "traffic_light": 29,
+        "traffic_sign": 205
+      }
+    },
+    "group_counts": {
+      "train": {
+        "bus": 631,
+        "car": 680,
+        "cyclist": 644,
+        "motorcycle": 643,
+        "no_obstacle": 192,
+        "pedestrian": 2,
+        "traffic_light": 58,
+        "traffic_sign": 516
+      },
+      "validation": {
+        "bus": 110,
+        "car": 120,
+        "cyclist": 119,
+        "motorcycle": 117,
+        "no_obstacle": 35,
+        "pedestrian": 1,
+        "traffic_light": 13,
+        "traffic_sign": 85
+      },
+      "test": {
+        "bus": 76,
+        "car": 200,
+        "cyclist": 188,
+        "motorcycle": 152,
+        "no_obstacle": 58,
+        "pedestrian": 3,
+        "traffic_light": 19,
+        "traffic_sign": 164
+      }
+    },
+    "source_counts": {
+      "coco": 1682,
+      "kaggle": 2014,
+      "original": 904,
+      "kaggle_road_sign_detection_v1": 1462,
+      "penn_fudan": 400
+    }
+  },
+  "tasks": {
+    "binary": {
+      "labels": [
+        "no_obstacle",
+        "obstacle"
+      ],
+      "selected": "SVM",
+      "models": {
+        "SVM": {
+          "validation": {
+            "accuracy": 0.9934138309549945,
+            "f1_macro": 0.9528370262994408,
+            "report": {
+              "no_obstacle": {
+                "precision": 0.967741935483871,
+                "recall": 0.8571428571428571,
+                "f1-score": 0.9090909090909091,
+                "support": 35.0
+              },
+              "obstacle": {
+                "precision": 0.9943181818181818,
+                "recall": 0.9988584474885844,
+                "f1-score": 0.9965831435079726,
+                "support": 876.0
+              },
+              "accuracy": 0.9934138309549945,
+              "macro avg": {
+                "precision": 0.9810300586510263,
+                "recall": 0.9280006523157207,
+                "f1-score": 0.9528370262994408,
+                "support": 911.0
+              },
+              "weighted avg": {
+                "precision": 0.9932971405210348,
+                "recall": 0.9934138309549945,
+                "f1-score": 0.9932217514063292,
+                "support": 911.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                30,
+                5
+              ],
+              [
+                1,
+                875
+              ]
+            ],
+            "most_confused": [
+              {
+                "actual": "no_obstacle",
+                "predicted": "obstacle",
+                "count": 5
+              },
+              {
+                "actual": "obstacle",
+                "predicted": "no_obstacle",
+                "count": 1
+              }
+            ]
+          },
+          "test": {
+            "accuracy": 0.9953596287703016,
+            "f1_macro": 0.9720016745582631,
+            "report": {
+              "no_obstacle": {
+                "precision": 1.0,
+                "recall": 0.8983050847457628,
+                "f1-score": 0.9464285714285714,
+                "support": 59.0
+              },
+              "obstacle": {
+                "precision": 0.9951612903225806,
+                "recall": 1.0,
+                "f1-score": 0.9975747776879548,
+                "support": 1234.0
+              },
+              "accuracy": 0.9953596287703016,
+              "macro avg": {
+                "precision": 0.9975806451612903,
+                "recall": 0.9491525423728814,
+                "f1-score": 0.9720016745582631,
+                "support": 1293.0
+              },
+              "weighted avg": {
+                "precision": 0.9953820821794775,
+                "recall": 0.9953596287703016,
+                "f1-score": 0.9952409600782847,
+                "support": 1293.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                53,
+                6
+              ],
+              [
+                0,
+                1234
+              ]
+            ],
+            "most_confused": [
+              {
+                "actual": "no_obstacle",
+                "predicted": "obstacle",
+                "count": 6
+              }
+            ]
+          }
+        },
+        "Random Forest": {
+          "validation": {
+            "accuracy": 0.991218441273326,
+            "f1_macro": 0.9352246871444824,
+            "report": {
+              "no_obstacle": {
+                "precision": 0.9655172413793104,
+                "recall": 0.8,
+                "f1-score": 0.875,
+                "support": 35.0
+              },
+              "obstacle": {
+                "precision": 0.9920634920634921,
+                "recall": 0.9988584474885844,
+                "f1-score": 0.9954493742889647,
+                "support": 876.0
+              },
+              "accuracy": 0.991218441273326,
+              "macro avg": {
+                "precision": 0.9787903667214013,
+                "recall": 0.8994292237442922,
+                "f1-score": 0.9352246871444824,
+                "support": 911.0
+              },
+              "weighted avg": {
+                "precision": 0.9910436031788088,
+                "recall": 0.991218441273326,
+                "f1-score": 0.99082179130311,
+                "support": 911.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                28,
+                7
+              ],
+              [
+                1,
+                875
+              ]
+            ],
+            "most_confused": [
+              {
+                "actual": "no_obstacle",
+                "predicted": "obstacle",
+                "count": 7
+              },
+              {
+                "actual": "obstacle",
+                "predicted": "no_obstacle",
+                "count": 1
+              }
+            ]
+          },
+          "test": {
+            "accuracy": 0.9945862335653519,
+            "f1_macro": 0.967054327054327,
+            "report": {
+              "no_obstacle": {
+                "precision": 1.0,
+                "recall": 0.8813559322033898,
+                "f1-score": 0.9369369369369369,
+                "support": 59.0
+              },
+              "obstacle": {
+                "precision": 0.9943593875906527,
+                "recall": 1.0,
+                "f1-score": 0.9971717171717172,
+                "support": 1234.0
+              },
+              "accuracy": 0.9945862335653519,
+              "macro avg": {
+                "precision": 0.9971796937953263,
+                "recall": 0.9406779661016949,
+                "f1-score": 0.967054327054327,
+                "support": 1293.0
+              },
+              "weighted avg": {
+                "precision": 0.9946167705234845,
+                "recall": 0.9945862335653519,
+                "f1-score": 0.9944231850496352,
+                "support": 1293.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                52,
+                7
+              ],
+              [
+                0,
+                1234
+              ]
+            ],
+            "most_confused": [
+              {
+                "actual": "no_obstacle",
+                "predicted": "obstacle",
+                "count": 7
+              }
+            ]
+          }
+        },
+        "k-NN": {
+          "validation": {
+            "accuracy": 0.9681668496158068,
+            "f1_macro": 0.8356996710137627,
+            "report": {
+              "no_obstacle": {
+                "precision": 0.5517241379310345,
+                "recall": 0.9142857142857143,
+                "f1-score": 0.6881720430107527,
+                "support": 35.0
+              },
+              "obstacle": {
+                "precision": 0.9964830011723329,
+                "recall": 0.9703196347031964,
+                "f1-score": 0.9832272990167727,
+                "support": 876.0
+              },
+              "accuracy": 0.9681668496158068,
+              "macro avg": {
+                "precision": 0.7741035695516837,
+                "recall": 0.9423026744944554,
+                "f1-score": 0.8356996710137627,
+                "support": 911.0
+              },
+              "weighted avg": {
+                "precision": 0.9793956683364982,
+                "recall": 0.9681668496158068,
+                "f1-score": 0.9718914768870135,
+                "support": 911.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                32,
+                3
+              ],
+              [
+                26,
+                850
+              ]
+            ],
+            "most_confused": [
+              {
+                "actual": "obstacle",
+                "predicted": "no_obstacle",
+                "count": 26
+              },
+              {
+                "actual": "no_obstacle",
+                "predicted": "obstacle",
+                "count": 3
+              }
+            ]
+          },
+          "test": {
+            "accuracy": 0.9644238205723125,
+            "f1_macro": 0.8372249589490969,
+            "report": {
+              "no_obstacle": {
+                "precision": 0.5714285714285714,
+                "recall": 0.8813559322033898,
+                "f1-score": 0.6933333333333334,
+                "support": 59.0
+              },
+              "obstacle": {
+                "precision": 0.9941763727121464,
+                "recall": 0.9683954619124797,
+                "f1-score": 0.9811165845648604,
+                "support": 1234.0
+              },
+              "accuracy": 0.9644238205723125,
+              "macro avg": {
+                "precision": 0.7828024720703589,
+                "recall": 0.9248756970579348,
+                "f1-score": 0.8372249589490969,
+                "support": 1293.0
+              },
+              "weighted avg": {
+                "precision": 0.9748862564896168,
+                "recall": 0.9644238205723125,
+                "f1-score": 0.9679849435573894,
+                "support": 1293.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                52,
+                7
+              ],
+              [
+                39,
+                1195
+              ]
+            ],
+            "most_confused": [
+              {
+                "actual": "obstacle",
+                "predicted": "no_obstacle",
+                "count": 39
+              },
+              {
+                "actual": "no_obstacle",
+                "predicted": "obstacle",
+                "count": 7
+              }
+            ]
+          }
+        }
+      }
+    },
+    "obstacle_type": {
+      "labels": [
+        "bus",
+        "car",
+        "cyclist",
+        "motorcycle",
+        "pedestrian",
+        "traffic_light",
+        "traffic_sign"
+      ],
+      "selected": "SVM",
+      "models": {
+        "SVM": {
+          "validation": {
+            "accuracy": 0.8527397260273972,
+            "f1_macro": 0.8471762225185845,
+            "report": {
+              "bus": {
+                "precision": 0.9224137931034483,
+                "recall": 0.8916666666666667,
+                "f1-score": 0.9067796610169492,
+                "support": 120.0
+              },
+              "car": {
+                "precision": 0.8046875,
+                "recall": 0.8583333333333333,
+                "f1-score": 0.8306451612903226,
+                "support": 120.0
+              },
+              "cyclist": {
+                "precision": 0.6095890410958904,
+                "recall": 0.7416666666666667,
+                "f1-score": 0.6691729323308271,
+                "support": 120.0
+              },
+              "motorcycle": {
+                "precision": 0.7518796992481203,
+                "recall": 0.8333333333333334,
+                "f1-score": 0.7905138339920948,
+                "support": 120.0
+              },
+              "pedestrian": {
+                "precision": 0.9861111111111112,
+                "recall": 0.83203125,
+                "f1-score": 0.902542372881356,
+                "support": 256.0
+              },
+              "traffic_light": {
+                "precision": 0.9285714285714286,
+                "recall": 0.7647058823529411,
+                "f1-score": 0.8387096774193549,
+                "support": 17.0
+              },
+              "traffic_sign": {
+                "precision": 0.991869918699187,
+                "recall": 0.991869918699187,
+                "f1-score": 0.991869918699187,
+                "support": 123.0
+              },
+              "accuracy": 0.8527397260273972,
+              "macro avg": {
+                "precision": 0.8564460702613123,
+                "recall": 0.8448010072931612,
+                "f1-score": 0.8471762225185845,
+                "support": 876.0
+              },
+              "weighted avg": {
+                "precision": 0.8685600031322533,
+                "recall": 0.8527397260273972,
+                "f1-score": 0.8572629025221226,
+                "support": 876.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                107,
+                11,
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                7,
+                103,
+                6,
+                2,
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                3,
+                89,
+                25,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                9,
+                11,
+                100,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                37,
+                5,
+                213,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                2,
+                0,
+                0,
+                13,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                122
+              ]
+            ],
+            "most_confused": [
+              {
+                "actual": "pedestrian",
+                "predicted": "cyclist",
+                "count": 37
+              },
+              {
+                "actual": "cyclist",
+                "predicted": "motorcycle",
+                "count": 25
+              },
+              {
+                "actual": "bus",
+                "predicted": "car",
+                "count": 11
+              },
+              {
+                "actual": "motorcycle",
+                "predicted": "cyclist",
+                "count": 11
+              },
+              {
+                "actual": "motorcycle",
+                "predicted": "car",
+                "count": 9
+              }
+            ]
+          },
+          "test": {
+            "accuracy": 0.839546191247974,
+            "f1_macro": 0.8421676102097574,
+            "report": {
+              "bus": {
+                "precision": 0.9044585987261147,
+                "recall": 0.71,
+                "f1-score": 0.7955182072829131,
+                "support": 200.0
+              },
+              "car": {
+                "precision": 0.7341772151898734,
+                "recall": 0.87,
+                "f1-score": 0.7963386727688787,
+                "support": 200.0
+              },
+              "cyclist": {
+                "precision": 0.740909090909091,
+                "recall": 0.815,
+                "f1-score": 0.7761904761904762,
+                "support": 200.0
+              },
+              "motorcycle": {
+                "precision": 0.7897435897435897,
+                "recall": 0.77,
+                "f1-score": 0.779746835443038,
+                "support": 200.0
+              },
+              "pedestrian": {
+                "precision": 0.90625,
+                "recall": 0.87,
+                "f1-score": 0.8877551020408163,
+                "support": 200.0
+              },
+              "traffic_light": {
+                "precision": 0.8620689655172413,
+                "recall": 0.8620689655172413,
+                "f1-score": 0.8620689655172413,
+                "support": 29.0
+              },
+              "traffic_sign": {
+                "precision": 1.0,
+                "recall": 0.9951219512195122,
+                "f1-score": 0.9975550122249389,
+                "support": 205.0
+              },
+              "accuracy": 0.839546191247974,
+              "macro avg": {
+                "precision": 0.84822963715513,
+                "recall": 0.8417415595338219,
+                "f1-score": 0.8421676102097574,
+                "support": 1234.0
+              },
+              "weighted avg": {
+                "precision": 0.8469268224584552,
+                "recall": 0.839546191247974,
+                "f1-score": 0.8400394134937901,
+                "support": 1234.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                142,
+                46,
+                2,
+                4,
+                5,
+                1,
+                0
+              ],
+              [
+                11,
+                174,
+                5,
+                6,
+                1,
+                3,
+                0
+              ],
+              [
+                3,
+                4,
+                163,
+                23,
+                7,
+                0,
+                0
+              ],
+              [
+                1,
+                9,
+                32,
+                154,
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                16,
+                8,
+                174,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                2,
+                0,
+                1,
+                25,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                204
+              ]
+            ],
+            "most_confused": [
+              {
+                "actual": "bus",
+                "predicted": "car",
+                "count": 46
+              },
+              {
+                "actual": "motorcycle",
+                "predicted": "cyclist",
+                "count": 32
+              },
+              {
+                "actual": "cyclist",
+                "predicted": "motorcycle",
+                "count": 23
+              },
+              {
+                "actual": "pedestrian",
+                "predicted": "cyclist",
+                "count": 16
+              },
+              {
+                "actual": "car",
+                "predicted": "bus",
+                "count": 11
+              }
+            ]
+          }
+        },
+        "Random Forest": {
+          "validation": {
+            "accuracy": 0.8424657534246576,
+            "f1_macro": 0.8169221042053059,
+            "report": {
+              "bus": {
+                "precision": 0.8974358974358975,
+                "recall": 0.875,
+                "f1-score": 0.8860759493670886,
+                "support": 120.0
+              },
+              "car": {
+                "precision": 0.7768595041322314,
+                "recall": 0.7833333333333333,
+                "f1-score": 0.7800829875518672,
+                "support": 120.0
+              },
+              "cyclist": {
+                "precision": 0.7346938775510204,
+                "recall": 0.6,
+                "f1-score": 0.6605504587155964,
+                "support": 120.0
+              },
+              "motorcycle": {
+                "precision": 0.6466666666666666,
+                "recall": 0.8083333333333333,
+                "f1-score": 0.7185185185185186,
+                "support": 120.0
+              },
+              "pedestrian": {
+                "precision": 0.932806324110672,
+                "recall": 0.921875,
+                "f1-score": 0.9273084479371316,
+                "support": 256.0
+              },
+              "traffic_light": {
+                "precision": 0.8,
+                "recall": 0.7058823529411765,
+                "f1-score": 0.75,
+                "support": 17.0
+              },
+              "traffic_sign": {
+                "precision": 1.0,
+                "recall": 0.991869918699187,
+                "f1-score": 0.9959183673469387,
+                "support": 123.0
+              },
+              "accuracy": 0.8424657534246576,
+              "macro avg": {
+                "precision": 0.826923181413784,
+                "recall": 0.8123277054724329,
+                "f1-score": 0.8169221042053059,
+                "support": 876.0
+              },
+              "weighted avg": {
+                "precision": 0.8471200142313127,
+                "recall": 0.8424657534246576,
+                "f1-score": 0.8425414058835019,
+                "support": 876.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                105,
+                10,
+                1,
+                3,
+                1,
+                0,
+                0
+              ],
+              [
+                7,
+                94,
+                1,
+                14,
+                3,
+                1,
+                0
+              ],
+              [
+                0,
+                6,
+                72,
+                35,
+                7,
+                0,
+                0
+              ],
+              [
+                2,
+                10,
+                8,
+                97,
+                3,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                16,
+                1,
+                236,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0,
+                3,
+                12,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                122
+              ]
+            ],
+            "most_confused": [
+              {
+                "actual": "cyclist",
+                "predicted": "motorcycle",
+                "count": 35
+              },
+              {
+                "actual": "pedestrian",
+                "predicted": "cyclist",
+                "count": 16
+              },
+              {
+                "actual": "car",
+                "predicted": "motorcycle",
+                "count": 14
+              },
+              {
+                "actual": "bus",
+                "predicted": "car",
+                "count": 10
+              },
+              {
+                "actual": "motorcycle",
+                "predicted": "car",
+                "count": 10
+              }
+            ]
+          },
+          "test": {
+            "accuracy": 0.7787682333873582,
+            "f1_macro": 0.7674273923144267,
+            "report": {
+              "bus": {
+                "precision": 0.777027027027027,
+                "recall": 0.575,
+                "f1-score": 0.6609195402298851,
+                "support": 200.0
+              },
+              "car": {
+                "precision": 0.6538461538461539,
+                "recall": 0.765,
+                "f1-score": 0.7050691244239631,
+                "support": 200.0
+              },
+              "cyclist": {
+                "precision": 0.768361581920904,
+                "recall": 0.68,
+                "f1-score": 0.7214854111405835,
+                "support": 200.0
+              },
+              "motorcycle": {
+                "precision": 0.7198067632850241,
+                "recall": 0.745,
+                "f1-score": 0.7321867321867321,
+                "support": 200.0
+              },
+              "pedestrian": {
+                "precision": 0.7914893617021277,
+                "recall": 0.93,
+                "f1-score": 0.8551724137931035,
+                "support": 200.0
+              },
+              "traffic_light": {
+                "precision": 0.7,
+                "recall": 0.7241379310344828,
+                "f1-score": 0.711864406779661,
+                "support": 29.0
+              },
+              "traffic_sign": {
+                "precision": 0.9901477832512315,
+                "recall": 0.9804878048780488,
+                "f1-score": 0.9852941176470589,
+                "support": 205.0
+              },
+              "accuracy": 0.7787682333873582,
+              "macro avg": {
+                "precision": 0.7715255244332097,
+                "recall": 0.7713751051303618,
+                "f1-score": 0.7674273923144267,
+                "support": 1234.0
+              },
+              "weighted avg": {
+                "precision": 0.782322911768841,
+                "recall": 0.7787682333873582,
+                "f1-score": 0.7760097295535744,
+                "support": 1234.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                115,
+                56,
+                4,
+                6,
+                12,
+                7,
+                0
+              ],
+              [
+                23,
+                153,
+                4,
+                13,
+                4,
+                2,
+                1
+              ],
+              [
+                6,
+                5,
+                136,
+                36,
+                17,
+                0,
+                0
+              ],
+              [
+                1,
+                19,
+                22,
+                149,
+                9,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                10,
+                3,
+                186,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                6,
+                21,
+                1
+              ],
+              [
+                2,
+                1,
+                0,
+                0,
+                1,
+                0,
+                201
+              ]
+            ],
+            "most_confused": [
+              {
+                "actual": "bus",
+                "predicted": "car",
+                "count": 56
+              },
+              {
+                "actual": "cyclist",
+                "predicted": "motorcycle",
+                "count": 36
+              },
+              {
+                "actual": "car",
+                "predicted": "bus",
+                "count": 23
+              },
+              {
+                "actual": "motorcycle",
+                "predicted": "cyclist",
+                "count": 22
+              },
+              {
+                "actual": "motorcycle",
+                "predicted": "car",
+                "count": 19
+              }
+            ]
+          }
+        },
+        "k-NN": {
+          "validation": {
+            "accuracy": 0.7134703196347032,
+            "f1_macro": 0.7458707797256154,
+            "report": {
+              "bus": {
+                "precision": 0.7302631578947368,
+                "recall": 0.925,
+                "f1-score": 0.8161764705882353,
+                "support": 120.0
+              },
+              "car": {
+                "precision": 0.8607594936708861,
+                "recall": 0.5666666666666667,
+                "f1-score": 0.6834170854271356,
+                "support": 120.0
+              },
+              "cyclist": {
+                "precision": 0.3786407766990291,
+                "recall": 0.65,
+                "f1-score": 0.4785276073619632,
+                "support": 120.0
+              },
+              "motorcycle": {
+                "precision": 0.5988023952095808,
+                "recall": 0.8333333333333334,
+                "f1-score": 0.6968641114982579,
+                "support": 120.0
+              },
+              "pedestrian": {
+                "precision": 0.9777777777777777,
+                "recall": 0.515625,
+                "f1-score": 0.6751918158567775,
+                "support": 256.0
+              },
+              "traffic_light": {
+                "precision": 0.9333333333333333,
+                "recall": 0.8235294117647058,
+                "f1-score": 0.875,
+                "support": 17.0
+              },
+              "traffic_sign": {
+                "precision": 1.0,
+                "recall": 0.991869918699187,
+                "f1-score": 0.9959183673469387,
+                "support": 123.0
+              },
+              "accuracy": 0.7134703196347032,
+              "macro avg": {
+                "precision": 0.7827967049407635,
+                "recall": 0.7580034757805562,
+                "f1-score": 0.7458707797256154,
+                "support": 876.0
+              },
+              "weighted avg": {
+                "precision": 0.7961115029619701,
+                "recall": 0.7134703196347032,
+                "f1-score": 0.720571115328858,
+                "support": 876.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                111,
+                5,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                28,
+                68,
+                10,
+                12,
+                2,
+                0,
+                0
+              ],
+              [
+                7,
+                1,
+                78,
+                33,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                5,
+                14,
+                100,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                104,
+                18,
+                132,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                0,
+                0,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                122
+              ]
+            ],
+            "most_confused": [
+              {
+                "actual": "pedestrian",
+                "predicted": "cyclist",
+                "count": 104
+              },
+              {
+                "actual": "cyclist",
+                "predicted": "motorcycle",
+                "count": 33
+              },
+              {
+                "actual": "car",
+                "predicted": "bus",
+                "count": 28
+              },
+              {
+                "actual": "pedestrian",
+                "predicted": "motorcycle",
+                "count": 18
+              },
+              {
+                "actual": "motorcycle",
+                "predicted": "cyclist",
+                "count": 14
+              }
+            ]
+          },
+          "test": {
+            "accuracy": 0.7601296596434359,
+            "f1_macro": 0.775628754309785,
+            "report": {
+              "bus": {
+                "precision": 0.6916299559471366,
+                "recall": 0.785,
+                "f1-score": 0.7353629976580797,
+                "support": 200.0
+              },
+              "car": {
+                "precision": 0.832,
+                "recall": 0.52,
+                "f1-score": 0.64,
+                "support": 200.0
+              },
+              "cyclist": {
+                "precision": 0.5983606557377049,
+                "recall": 0.73,
+                "f1-score": 0.6576576576576577,
+                "support": 200.0
+              },
+              "motorcycle": {
+                "precision": 0.642023346303502,
+                "recall": 0.825,
+                "f1-score": 0.7221006564551422,
+                "support": 200.0
+              },
+              "pedestrian": {
+                "precision": 0.9139072847682119,
+                "recall": 0.69,
+                "f1-score": 0.7863247863247863,
+                "support": 200.0
+              },
+              "traffic_light": {
+                "precision": 0.9259259259259259,
+                "recall": 0.8620689655172413,
+                "f1-score": 0.8928571428571429,
+                "support": 29.0
+              },
+              "traffic_sign": {
+                "precision": 1.0,
+                "recall": 0.9902439024390244,
+                "f1-score": 0.9950980392156863,
+                "support": 205.0
+              },
+              "accuracy": 0.7601296596434359,
+              "macro avg": {
+                "precision": 0.8005495955260687,
+                "recall": 0.7717589811366095,
+                "f1-score": 0.775628754309785,
+                "support": 1234.0
+              },
+              "weighted avg": {
+                "precision": 0.78398387390856,
+                "recall": 0.7601296596434359,
+                "f1-score": 0.7602732372781249,
+                "support": 1234.0
+              }
+            },
+            "confusion_matrix": [
+              [
+                157,
+                17,
+                11,
+                10,
+                4,
+                1,
+                0
+              ],
+              [
+                56,
+                104,
+                12,
+                25,
+                2,
+                1,
+                0
+              ],
+              [
+                9,
+                2,
+                146,
+                41,
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                2,
+                29,
+                165,
+                3,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                45,
+                16,
+                138,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1,
+                0,
+                2,
+                25,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                203
+              ]
+            ],
+            "most_confused": [
+              {
+                "actual": "car",
+                "predicted": "bus",
+                "count": 56
+              },
+              {
+                "actual": "pedestrian",
+                "predicted": "cyclist",
+                "count": 45
+              },
+              {
+                "actual": "cyclist",
+                "predicted": "motorcycle",
+                "count": 41
+              },
+              {
+                "actual": "motorcycle",
+                "predicted": "cyclist",
+                "count": 29
+              },
+              {
+                "actual": "car",
+                "predicted": "motorcycle",
+                "count": 25
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "selection": "F1 macro validation, puis accuracy ; test réservé à l'évaluation finale",
+  "limitations": [
+    "Négatifs : fonds recadrés sans objet cible, pas des scènes routières garanties libres.",
+    "Peu de feux ; résultats par classe à interpréter avec les effectifs.",
+    "Validation des piétons concentrée dans un groupe source Penn–Fudan.",
+    "Groupes et pHash limitent les fuites connues sans garantir l'indépendance de toutes les photos.",
+    "Les probabilités ne sont pas une garantie de fiabilité ; actions de conduite uniquement illustratives."
+  ],
+  "end_to_end": {
+    "bus": {
+      "precision": 0.9044585987261147,
+      "recall": 0.71,
+      "f1-score": 0.7955182072829131,
+      "support": 200.0
+    },
+    "car": {
+      "precision": 0.7219917012448133,
+      "recall": 0.87,
+      "f1-score": 0.7891156462585034,
+      "support": 200.0
+    },
+    "cyclist": {
+      "precision": 0.7375565610859729,
+      "recall": 0.815,
+      "f1-score": 0.7743467933491687,
+      "support": 200.0
+    },
+    "motorcycle": {
+      "precision": 0.7857142857142857,
+      "recall": 0.77,
+      "f1-score": 0.7777777777777778,
+      "support": 200.0
+    },
+    "no_obstacle": {
+      "precision": 1.0,
+      "recall": 0.8983050847457628,
+      "f1-score": 0.9464285714285714,
+      "support": 59.0
+    },
+    "pedestrian": {
+      "precision": 0.90625,
+      "recall": 0.87,
+      "f1-score": 0.8877551020408163,
+      "support": 200.0
+    },
+    "traffic_light": {
+      "precision": 0.8620689655172413,
+      "recall": 0.8620689655172413,
+      "f1-score": 0.8620689655172413,
+      "support": 29.0
+    },
+    "traffic_sign": {
+      "precision": 1.0,
+      "recall": 0.9951219512195122,
+      "f1-score": 0.9975550122249389,
+      "support": 205.0
+    },
+    "accuracy": 0.8422273781902552,
+    "macro avg": {
+      "precision": 0.8647550140360534,
+      "recall": 0.8488120001853146,
+      "f1-score": 0.8538207594849914,
+      "support": 1293.0
+    },
+    "weighted avg": {
+      "precision": 0.8508849414959297,
+      "recall": 0.8422273781902552,
+      "f1-score": 0.8431869826467396,
+      "support": 1293.0
+    }
+  },
+  "reload_verified": true,
+  "elapsed_seconds": 199.0,
+  "versions": {
+    "numpy": "2.3.4",
+    "scikit-learn": "1.9.1",
+    "scikit-image": "0.26.0",
+    "Pillow": "12.0.0",
+    "joblib": "1.6.0"
+  }
+}
