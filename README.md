@@ -66,16 +66,7 @@ Les cinq classes initiales conservent chacune 800 images train et 200 test. Les 
 
 L'import est reproductible avec `python -m backend.prepare_dataset --archive CHEMIN_ARCHIVE.zip`, ou sans argument pour télécharger Kaggle. Il ne réimporte pas les données déjà présentes. La sélection des fonds et les critères de regroupement font partie de ce script de préparation.
 
-## Limites à présenter au jury
 
-- Les obstacles sont majoritaires : regarder le **F1 macro**, la précision et le rappel de chaque classe, pas uniquement l'accuracy.
-- Les feux et négatifs sont peu nombreux ; le test des feux ne contient que 29 images.
-- Les négatifs sont des fonds, pas une collection exhaustive de routes libres. Sources et cadrages peuvent influencer les scores.
-- La validation des piétons contient un grand groupe Penn–Fudan ; les images ne sont pas toutes indépendantes.
-- Les pHash et groupes limitent les fuites connues, sans certifier toutes les relations entre photos.
-- `dataset/demo_scenes` reste réservé à la démonstration, jamais aux mesures de performances.
-
-Le notebook de nettoyage antérieur et les cahiers des charges sont conservés. Les exigences actuelles de classification binaire et les nouvelles classes complètent leurs descriptions historiques.
 
 ## Focus et Vision : une photo complète dans les deux modes
 
